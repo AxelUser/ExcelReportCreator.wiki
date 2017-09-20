@@ -1,37 +1,15 @@
-#Usage example
+# Usage example
 
-    byte[] file = ExcelReporterFactory.CreateCustomReport<SellsViewModel>("Sells")
-    .SetDefHeaderStyle(new CellStyle()
+```csharp
+byte[] binary = ReportBuilder<TestReportEntity>
+    .Create("Test report")
+    //Create template with object initializer.
+    .AddColumn(entity => new ReportColumn()
     {
-        Border = true,
-        CellsColor = System.Drawing.Color.FromArgb(155, 194, 230)
+        Title = "Title",
+        Value = entity.Title
     })
-    .SetDefDataCellStyle(new CellStyle()
-    {
-        Border = true
-    })
-    .AddColumn(vm => new CustomColumn()
-    {
-        Name = "Code",
-        Value = vm.Id,
-        Width = 15
-    })
-    .AddColumn(vm => new CustomColumn()
-    {
-        Name = "Shop Adress",
-        Value = vm.Adress,
-        Width = 50
-    })
-    .AddColumn(vm => new CustomColumn()
-    {
-        Name = "Products",
-        Value = vm.Products != null ? string.Join("\n\n", vm.Products : null,
-        Width = 30
-    })
-    .AddColumn(vm => new CustomColumn()
-    {
-        Name = "Date",
-        Value = vm.Date,
-        Width = 30
-    })
-    .Create(sellsCollection);
+    //Or with constructor.
+    .AddColumn(entity => new ReportColumn("Date", entity.Date.ToShortDateString()))
+    .Build(entities);
+```
